@@ -1,0 +1,270 @@
+/* ========== LEVEL SELECTION STYLES ========== */
+.ua-level-selection {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: clamp(12px, 2.5vh, 28px) clamp(15px, 3vw, 30px);
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow-y: auto;
+}
+
+.ua-level-selection::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+/* ================= HEADER ================= */
+.ua-level-header {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  margin-bottom: clamp(8px, 1.5vh, 18px);
+  animation: ua-fade-in-up 0.6s ease-out;
+}
+
+.ua-level-title {
+  font-family: var(--ua-font-title);
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: var(--ua-orange);
+  text-shadow: var(--ua-shadow-text);
+  margin: 0 0 6px 0;
+}
+
+.ua-level-subtitle {
+  font-family: var(--ua-font-body);
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  color: var(--ua-text-medium);
+}
+
+/* ================= SCORE BADGE (FIXED HEIGHT) ================= */
+.ua-total-score-badge {
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 16px);
+
+  background: var(--ua-card-bg);
+  border: 2px solid var(--ua-orange);
+  border-radius: 40px;
+
+  padding: 8px 18px;       /* 🔥 FIX */
+  margin: 8px 0;           /* 🔥 FIX */
+
+  box-shadow: var(--ua-shadow-glow);
+  animation: ua-fade-in-up 0.6s ease-out 0.1s both;
+}
+
+.ua-score-trophy {
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.ua-score-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ua-score-label {
+  font-family: var(--ua-font-body);
+  font-size: 0.7rem;
+  color: var(--ua-text-medium);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ua-score-value {
+  font-family: var(--ua-font-title);
+  font-size: clamp(1.3rem, 3vw, 2.2rem);
+  color: var(--ua-yellow);
+}
+
+/* ================= CARDS CONTAINER ================= */
+.ua-level-cards-container {
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 22px);
+
+  max-width: 1200px;
+  width: 100%;
+
+  flex: 1;
+  max-height: calc(100svh - 240px); /* 🔥 KEY FIX */
+}
+
+/* ================= LEVEL CARD ================= */
+.ua-level-card {
+  width: clamp(280px, 30vw, 350px);
+  background: var(--ua-card-bg);
+  border: 3px solid var(--ua-card-border);
+  border-radius: 20px;
+
+  padding: 16px; /* 🔥 Slight reduction */
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  transition: var(--ua-transition-medium);
+  animation: ua-card-entrance 0.6s ease-out both;
+}
+
+.ua-level-card:nth-child(1) { animation-delay: 0.2s; }
+.ua-level-card:nth-child(2) { animation-delay: 0.35s; }
+.ua-level-card:nth-child(3) { animation-delay: 0.5s; }
+
+.ua-level-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ua-orange), var(--ua-yellow), var(--ua-orange));
+}
+
+.ua-level-card.unlocked:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: var(--ua-orange);
+  box-shadow: var(--ua-shadow-glow), var(--ua-shadow-card);
+}
+
+.ua-level-card.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+}
+
+/* ================= CARD CONTENT ================= */
+.ua-card-level-number {
+  font-size: 0.75rem;
+  color: var(--ua-text-dark);
+  letter-spacing: 2px;
+}
+
+.ua-card-difficulty {
+  display: inline-block;
+  font-family: var(--ua-font-title);
+  font-size: 0.9rem;
+  color: var(--ua-bg-dark);
+  background: linear-gradient(135deg, var(--ua-orange), var(--ua-yellow));
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin: 6px 0;
+}
+
+.ua-card-title {
+  font-family: var(--ua-font-title);
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  color: var(--ua-text-light);
+  margin-bottom: 6px;
+}
+
+.ua-card-description {
+  font-size: 0.9rem;
+  color: var(--ua-text-medium);
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.ua-card-stats {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ua-card-stat {
+  font-size: 0.85rem;
+  color: var(--ua-text-medium);
+}
+
+/* ================= WORD TAGS ================= */
+.ua-card-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ua-card-word {
+  font-size: 0.7rem;
+  color: var(--ua-orange);
+  background: rgba(255, 140, 0, 0.15);
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+/* ================= FOOTER ================= */
+.ua-card-footer {
+  font-size: 0.75rem;
+  color: var(--ua-yellow);
+  font-style: italic;
+}
+
+/* ================= LOCK OVERLAY ================= */
+.ua-card-lock-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 17px;
+}
+
+/* ================= BACK BUTTON ================= */
+.ua-back-button {
+  z-index: 10;
+  margin-top: 12px;
+  font-family: var(--ua-font-title);
+  font-size: 1.1rem;
+  color: var(--ua-text-light);
+  background: linear-gradient(180deg, var(--ua-bg-light), var(--ua-bg-dark));
+  border: 2px solid var(--ua-orange);
+  border-radius: 30px;
+  padding: 10px 32px;
+  cursor: pointer;
+  transition: var(--ua-transition-medium);
+}
+
+.ua-back-button:hover {
+  background: linear-gradient(180deg, var(--ua-orange-dark), var(--ua-bg-dark));
+  transform: translateY(-2px);
+  box-shadow: var(--ua-shadow-glow);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .ua-level-cards-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ua-level-card {
+    width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  .ua-level-selection {
+    padding: 12px 10px;
+  }
+
+  .ua-level-card {
+    width: 95%;
+  }
+}

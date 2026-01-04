@@ -1,0 +1,47 @@
+/* ========== UNDERCOVER ALPHA - CSS VARIABLES ========== */
+:root {
+  /* Primary Colors */
+  --ua-orange: #ff8c00;
+  --ua-orange-light: #ffa500;
+  --ua-orange-dark: #cc7000;
+  --ua-yellow: #ffd700;
+  --ua-yellow-light: #ffe44d;
+  
+  /* Background Colors */
+  --ua-bg-dark: #1a1510;
+  --ua-bg-medium: #2d2418;
+  --ua-bg-light: #3d3020;
+  
+  /* Text Colors */
+  --ua-text-light: #fff8e7;
+  --ua-text-medium: #d4c4a8;
+  --ua-text-dark: #8b7355;
+  
+  /* Accent Colors */
+  --ua-green: #4caf50;
+  --ua-green-dark: #388e3c;
+  --ua-red: #e74c3c;
+  --ua-blue: #3498db;
+  
+  /* UI Colors */
+  --ua-card-bg: rgba(45, 36, 24, 0.95);
+  --ua-card-border: rgba(255, 140, 0, 0.3);
+  --ua-overlay: rgba(0, 0, 0, 0.8);
+  
+  /* Shadows */
+  --ua-shadow-text: 
+    2px 2px 0 #8b4513,
+    4px 4px 0 #5d2f0c,
+    6px 6px 8px rgba(0, 0, 0, 0.5);
+  --ua-shadow-glow: 0 0 20px rgba(255, 140, 0, 0.5);
+  --ua-shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+  
+  /* Fonts */
+  --ua-font-title: 'Luckiest Guy', cursive;
+  --ua-font-body: 'Poppins', sans-serif;
+  
+  /* Transitions */
+  --ua-transition-fast: 0.2s ease;
+  --ua-transition-medium: 0.3s ease;
+  --ua-transition-slow: 0.5s ease;
+}

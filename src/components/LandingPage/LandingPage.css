@@ -1,0 +1,173 @@
+/* =========================
+   RESET
+========================= */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* =========================
+   FULL SCREEN BACKGROUND
+========================= */
+.landing-root {
+  width: 100vw;
+  height: 100vh;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Page fade-in */
+  animation: pageFade 0.8s ease-out forwards;
+}
+
+/* =========================
+   SAFE CONTENT AREA (SHIFTED LEFT)
+========================= */
+.landing-safe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  max-width: 1400px;
+  max-height: 800px;
+
+  /* YOUR VALUE – UNCHANGED */
+  transform: translateX(-8%);
+}
+
+/* =========================
+   GAME TITLE – TOP CENTER
+========================= */
+.game-title {
+  position: absolute;
+  top: -20%;
+  left: 60%;
+  transform: translateX(-50%);
+
+  /* YOUR SIZE – UNCHANGED */
+  width: min(5200px, 80%);
+
+  z-index: 3;
+
+  /* Animations */
+  animation: titleEnter 1.2s ease-out forwards,
+             titleGlow 3s ease-in-out infinite;
+}
+
+/* =========================
+   DETECTIVE – LEFT SIDE
+========================= */
+.character-left {
+  position: absolute;
+  bottom: 0;
+  left: -12%;
+
+  /* YOUR SIZE – UNCHANGED */
+  height: 90%;
+  max-height: 650px;
+
+  z-index: 2;
+
+  /* Subtle idle motion */
+  transform-origin: bottom center;
+  animation: detectiveIdle 6s ease-in-out infinite;
+}
+
+/* =========================
+   PLAY BUTTON – BELOW TITLE
+========================= */
+.play-btn {
+  position: absolute;
+
+  /* YOUR POSITION – UNCHANGED */
+  top: 50%;
+  left: 60%;
+  transform: translateX(-50%);
+
+  /* YOUR SIZE – UNCHANGED */
+  padding: 18px 52px;
+  font-size: 22px;
+
+  background: linear-gradient(135deg, #ffb703, #fb8500);
+  color: #fff;
+
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+
+  z-index: 4;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+
+  /* Floating animation */
+  animation: buttonFloat 2.5s ease-in-out infinite;
+}
+
+/* Hover polish */
+.play-btn:hover {
+  animation-play-state: paused;
+  transform: translateX(-50%) scale(1.08);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+/* Page fade-in */
+@keyframes pageFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Title entrance */
+@keyframes titleEnter {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -20px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+/* Title glow pulse */
+@keyframes titleGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(255,183,3,0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 22px rgba(255,183,3,0.9));
+  }
+}
+
+/* Button floating */
+@keyframes buttonFloat {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-8px);
+  }
+}
+
+/* Detective idle sway */
+@keyframes detectiveIdle {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-0.6deg);
+  }
+}
